@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XDress 知识图谱</title>
+  <link rel="stylesheet" href="/static/style.css?v=7" />
+</head>
+
+<body>
+  <header>
+    <div class="left">
+      <h1>XDress 知识图谱 v0.9.0</h1>
+      <nav class="menu" id="navMenu">
+        <button class="tab active" data-view="chat">对话</button>
+        <button class="tab" data-view="graph">知识图谱</button>
+        <button class="tab" data-view="config">模型配置</button>
+      </nav>
+      <button class="upload" id="openUpload">+ 上传文档</button>
+      <button class="upload" id="openImageUpload">+ 上传图片</button>
+      <button class="upload" id="reloadGraph" title="从 rag_storage 重新加载图谱（其他程序导入后点此同步）">↻ 刷新图谱</button>
+    </div>
+    <div class="status"><span><span class="dot"></span>已连接</span><span id="st">加载中...</span></div>
+  </header>
+  <main id="chat">
+    <div class="hint">右上角「上传文档」可导入 PDF/DOCX/TXT 等生成图谱；「上传图片」可导入图片与同名 txt 说明。直接提问即可对话，命中相关图片会在回答下方自动预览。按 Enter
+      发送，Shift+Enter 换行。</div>
+  </main>
+  <footer>
+    <div class="bar">
+      <textarea id="q" placeholder="例如：知识图谱里有哪些内容？" rows="1"></textarea>
+      <select id="mode" title="检索模式">
+        <option value="hybrid">hybrid</option>
+        <option value="local">local</option>
+        <option value="global">global</option>
+        <option value="naive">naive</option>
+      </select>
+      <button class="send" id="send">发送</button>
+    </div>
+    <div class="quick" id="quick"></div>
+  </footer>
+
+  <section id="graphView" class="graph-view">
+    <div class="graph-toolbar">
+      <div class="gt-left">
+        <input id="graphSearch" class="gt-search" placeholder="搜索实体名称 / 类型 / 描述..." />
+        <select id="graphTypeFilter" title="按实体类型筛选"><option value="">全部类型</option></select>
+        <label class="chk"><input type="checkbox" id="graphShowLabels" checked />显示标签</label>
+        <label class="chk"><input type="checkbox" id="graphNeighborhood" />仅看邻域</label>
+      </div>
+      <div class="gt-right">
+        <button class="primary sm" id="addNodeBtn">+ 新增节点</button>
+        <button class="primary sm" id="addEdgeBtn">+ 新增边</button>
+        <button class="sm" id="graphFit" title="重置缩放与平移">重置视图</button>
+        <button class="sm" id="graphReload" title="重新读取图谱数据">↻ 重载</button>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-canvas-wrap" id="graphCanvasWrap">
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-tooltip" id="graphTooltip"></div>
+        <div class="graph-legend" id="graphLegend"></div>
+        <div class="graph-hint">滚轮缩放 · 拖拽空白平移 · 拖动节点调整位置 · 点击查看详情 · 双击节点编辑</div>
+        <div class="graph-loading" id="graphLoading">加载图谱中...</div>
+      </div>
+      <aside class="graph-side">
+        <div class="side-head">属性详情 <span id="graphCount"></span></div>
+        <div class="side-body" id="graphDetail">点击画布中的节点或关系边，查看并编辑其属性。</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="configView" class="config-view">
+    <div class="config-inner">
+      <div class="config-head">
+        <h2>大模型与图谱存储配置</h2>
+        <p>默认显示 <code>.env</code> 中已有的值，修改后保存到 <code>.env</code> 并立即生效，无需重启服务。</p>
+      </div>
+      <div id="cfgCards" class="cfg-grid"></div>
+      <div class="cfg-actions">
+        <span class="cfg-msg" id="cfgMsg"></span>
+        <button type="button" id="cfgReset">恢复 .env 值</button>
+        <button type="button" class="primary" id="cfgSave">保存配置</button>
+      </div>
+      <div class="cfg-note">
+        提示：三组模型分别对应 .env 中的 <code>LLM_BINDING_*</code> / <code>LLM_MODEL</code>、
+        <code>VISION_BINDING_*</code> / <code>VISION_MODEL</code>、<code>EMBEDDING_BINDING_*</code> / <code>EMBEDDING_MODEL</code>。
+        密钥仅保存在本机 .env 文件中。
+        一般情况下，HOST和API_KEY是一样的，只是模型不同。<br />
+        图谱存储对应 <code>LIGHTRAG_GRAPH_STORAGE</code> 与 <code>NEO4J_*</code>：默认本地文件（NetworkXStorage），
+        切换为 Neo4JStorage 后，对话、图谱展示与节点/边增删改全部使用 Neo4j 数据库；
+        <code>lightrag-server</code>（9621）重启后也会读取同一后端配置。
+      </div>
+    </div>
+  </section>
+
+  <div class="copyright">Copyright © 2026-2027 北京服装学院服装艺术与工程学院 刘正东@XDress，源自LightRAG、RAG-Anything</div>
+
+  <div class="modal" id="uploadModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>上传文件生成知识图谱</h2><button id="closeUpload">关闭</button>
+      </div>
+      <div class="drop" id="dropZone">
+        <div>点击选择文件，或拖拽文件到此处</div>
+        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md,.csv,.json,.xlsx,.pptx" />
+      </div>
+      <div class="up-info">支持 PDF、DOCX、TXT、MD、CSV、JSON、XLSX、PPTX；单文件 ≤ 50 MB。PDF 走 MinerU 多模态解析（含图片/表格），其余按文本抽取实体入图谱。
+      </div>
+      <div class="up-log" id="upLog"></div>
+      <div class="up-actions"><button class="primary" id="startUpload" disabled>开始入库</button></div>
+    </div>
+  </div>
+  <div class="modal" id="imageUploadModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>上传图片与文字说明</h2><button id="closeImageUpload">关闭</button>
+      </div>
+      <div class="drop" id="imageDropZone">
+        <div>点击选择图片与同名 txt，或拖拽到此处</div>
+        <input type="file" id="imageFileInput" multiple accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff,.gif,.txt" />
+      </div>
+      <div class="up-info">图片与 txt 需同名配对，例如 <code>10.jpg</code> + <code>10.txt</code>；可一次多选，保存到
+        <code>input/images/</code>。仅用 txt 说明写入知识图谱，不解析图片内容。</div>
+      <div class="up-log" id="imageUpLog"></div>
+      <div class="up-actions"><button class="primary" id="startImageUpload" disabled>开始入库</button></div>
+    </div>
+  </div>
+  <div class="modal" id="graphEditModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="geTitle">编辑</h2><button id="geClose">关闭</button>
+      </div>
+      <form id="geForm" class="ge-form"></form>
+      <div class="ge-err" id="geErr"></div>
+      <div class="up-actions">
+        <button id="geCancel">取消</button>
+        <button class="primary" id="geSubmit">保存</button>
+      </div>
+    </div>
+  </div>
+  <div id="lightbox"><img id="lbimg" alt="preview" /></div>
+  <script src="/static/app.js?v=6"></script>
+  <script src="/static/graph.js?v=7"></script>
+  <script src="/static/config.js?v=2"></script>
+</body>
+
+</html>

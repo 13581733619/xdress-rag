@@ -1,0 +1,601 @@
+2026-12-28 11:55:53,479 - lightrag - INFO - Ollama LLM Options: {}
+2026-12-28 11:55:53,481 - lightrag - INFO - Ollama Embedding Options: {}
+2026-12-28 11:55:53,578 - lightrag - INFO - Embedding config: binding=ollama model=bge-m3 embedding_dim=1024 max_token_size=8192
+2026-12-28 11:55:53,578 - lightrag - INFO - Send embedding dimension: False by env var (dimensions=1024, has_param=True, binding=ollama)
+2026-12-28 11:55:53,578 - lightrag - INFO - Embedding max_token_size: 8192 (from ollama provider default)
+2026-12-28 11:55:53,579 - lightrag - INFO - Reranking is disabled
+2026-12-28 11:55:53,975 - lightrag - INFO - [] Loaded graph from D:\rag_anything\rag_storage\graph_chunk_entity_relation.graphml with 6 nodes, 5 edges
+2026-12-28 11:55:54,088 - lightrag - INFO - WebUI assets mounted at /webui
+2026-12-28 11:55:54,106 - uvicorn.error - INFO - Started server process [3060]
+2026-12-28 11:55:54,106 - uvicorn.error - INFO - Waiting for application startup.
+2026-12-28 11:55:54,158 - lightrag - INFO - [] Process 3060 KV load full_docs with 2 records
+2026-12-28 11:55:54,158 - lightrag - INFO - [] Process 3060 KV load text_chunks with 3 records
+2026-12-28 11:55:54,159 - lightrag - INFO - [] Process 3060 KV load full_entities with 1 records
+2026-12-28 11:55:54,159 - lightrag - INFO - [] Process 3060 KV load full_relations with 1 records
+2026-12-28 11:55:54,159 - lightrag - INFO - [] Process 3060 KV load entity_chunks with 4 records
+2026-12-28 11:55:54,160 - lightrag - INFO - [] Process 3060 KV load relation_chunks with 3 records
+2026-12-28 11:55:54,161 - lightrag - INFO - [] Process 3060 KV load llm_response_cache with 27 records
+2026-12-28 11:55:54,163 - lightrag - INFO - [] Process 3060 doc status load doc_status with 2 records
+2026-12-28 11:55:54,164 - uvicorn.error - INFO - Application startup complete.
+2026-12-28 11:55:54,165 - uvicorn.error - INFO - Uvicorn running on http://127.0.0.1:9621 (Press CTRL+C to quit)
+2026-12-28 11:55:58,162 - uvicorn.access - INFO - 127.0.0.1:11754 - "GET / HTTP/1.1" 307
+2026-12-28 11:55:58,167 - uvicorn.access - INFO - 127.0.0.1:11754 - "GET /webui HTTP/1.1" 307
+2026-12-28 11:55:58,333 - uvicorn.access - INFO - 127.0.0.1:11754 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-28 11:55:58,334 - uvicorn.access - INFO - 127.0.0.1:9825 - "GET /webui/assets/chunk-Dlc7tRH4.js HTTP/1.1" 200
+2026-12-28 11:55:58,335 - uvicorn.access - INFO - 127.0.0.1:3900 - "GET /webui/assets/path-BmDdnQs8.js HTTP/1.1" 200
+2026-12-28 11:55:58,336 - uvicorn.access - INFO - 127.0.0.1:10458 - "GET /webui/assets/array-DA6v84qs.js HTTP/1.1" 200
+2026-12-28 11:55:58,337 - uvicorn.access - INFO - 127.0.0.1:4883 - "GET /webui/assets/katex-BX7meHaV.js HTTP/1.1" 200
+2026-12-28 11:55:58,337 - uvicorn.access - INFO - 127.0.0.1:4028 - "GET /webui/assets/_createAssigner-CdflnHPZ.js HTTP/1.1" 200
+2026-12-28 11:55:58,343 - uvicorn.access - INFO - 127.0.0.1:9825 - "GET /webui/assets/index-Dbwgayzd.css HTTP/1.1" 200
+2026-12-28 11:55:58,343 - uvicorn.access - INFO - 127.0.0.1:10458 - "GET /webui/assets/rough.esm-ezLMvHwD.js HTTP/1.1" 200
+2026-12-28 11:55:58,636 - uvicorn.access - INFO - 127.0.0.1:11754 - "GET /auth-status HTTP/1.1" 200
+2026-12-28 11:55:58,667 - uvicorn.access - INFO - 127.0.0.1:11754 - "GET /webui/favicon.png HTTP/1.1" 200
+2026-12-28 11:55:59,055 - uvicorn.access - INFO - 127.0.0.1:9825 - "GET /graph/label/popular?limit=300 HTTP/1.1" 200
+2026-12-28 11:55:59,057 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 11:55:59,058 - uvicorn.access - INFO - 127.0.0.1:10458 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 11:55:59,059 - uvicorn.access - INFO - 127.0.0.1:4883 - "GET /docs HTTP/1.1" 200
+2026-12-28 11:55:59,110 - uvicorn.access - INFO - 127.0.0.1:4883 - "GET /static/swagger-ui/swagger-ui.css HTTP/1.1" 200
+2026-12-28 11:55:59,110 - uvicorn.access - INFO - 127.0.0.1:10458 - "GET /static/swagger-ui/swagger-ui-bundle.js HTTP/1.1" 200
+2026-12-28 11:55:59,321 - uvicorn.access - INFO - 127.0.0.1:10458 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 11:56:39,684 - uvicorn.access - INFO - 127.0.0.1:13694 - "DELETE /documents/delete_document HTTP/1.1" 200
+2026-12-28 11:56:39,685 - lightrag - INFO - Deleting document 1/1: doc-d627b8d6a1b5e4866065a1871009e0f4
+2026-12-28 11:56:39,686 - lightrag - INFO - Starting deletion process for document doc-d627b8d6a1b5e4866065a1871009e0f4
+2026-12-28 11:56:39,686 - lightrag - INFO - Deleting doc-d627b8d6a1b5e4866065a1871009e0f4 unknown_source(previous status: FAILED)
+2026-12-28 11:56:39,690 - lightrag - INFO - No LLM cache entries found for document doc-d627b8d6a1b5e4866065a1871009e0f4
+2026-12-28 11:56:39,691 - lightrag - INFO - Found 0 affected entities
+2026-12-28 11:56:39,691 - lightrag - INFO - Found 0 affected relations
+2026-12-28 11:56:39,693 - lightrag - INFO - Successfully deleted 5032 chunks from storage
+2026-12-28 11:56:39,699 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 11:56:40,072 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 11:56:40,079 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 11:56:40,082 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 11:56:40,083 - lightrag - INFO - Document deleted 1/1: doc-d627b8d6a1b5e4866065a1871009e0f4[unknown_source]
+2026-12-28 11:56:40,083 - lightrag - WARNING - File deletion skipped, missing file path: doc-d627b8d6a1b5e4866065a1871009e0f4
+2026-12-28 11:56:54,205 - uvicorn.access - INFO - 127.0.0.1:3903 - "POST /documents/upload HTTP/1.1" 200
+2026-12-28 11:56:54,516 - lightrag - INFO - Successfully extracted and enqueued file: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 11:56:54,531 - lightrag - INFO - Processing 1 document(s)
+2026-12-28 11:56:54,532 - lightrag - INFO - Extracting stage 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 11:56:54,532 - lightrag - INFO - Processing d-id: doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 11:56:54,556 - lightrag - INFO - Embedding func: 8 new workers initialized (Timeouts: Func: 30s, Worker: 60s, Health Check: 75s)
+2026-12-28 11:56:59,867 - lightrag - INFO - LLM func: 4 new workers initialized (Timeouts: Func: 180s, Worker: 360s, Health Check: 375s)
+2026-12-28 11:57:44,876 - lightrag - INFO -  == LLM cache == saving: default:extract:fe8d1897a2939d0e06045ee7e97c0c5d
+2026-12-28 11:58:06,293 - lightrag - INFO -  == LLM cache == saving: default:extract:010617e44c4f1d5c511495216711859d
+2026-12-28 11:58:33,274 - lightrag - INFO -  == LLM cache == saving: default:extract:86b0855b636d83c5fd521261b64dd671
+2026-12-28 11:58:51,079 - lightrag - INFO -  == LLM cache == saving: default:extract:daf6975fc1b9489185330cec45b7b294
+2026-12-28 11:59:27,861 - lightrag - INFO -  == LLM cache == saving: default:extract:ec5f23f900c4b97f58bb7bceef2368c1
+2026-12-28 11:59:27,866 - lightrag - INFO - Chunk 1 of 16 extracted 26 Ent + 13 Rel chunk-20d196ef5b357f082a3822d3d411aef1
+2026-12-28 11:59:54,934 - lightrag - INFO -  == LLM cache == saving: default:extract:09e529567c4d938e8b95ff368e173a5e
+2026-12-28 11:59:54,938 - lightrag - INFO - Chunk 2 of 16 extracted 18 Ent + 13 Rel chunk-a12f959c5adaec00a45b55772516ee6a
+2026-12-28 12:00:05,487 - lightrag - INFO -  == LLM cache == saving: default:extract:bd427c53c3bb5b2468541e01dcfee7f9
+2026-12-28 12:00:05,489 - lightrag - INFO - Chunk 3 of 16 extracted 15 Ent + 9 Rel chunk-ab8ff8004bc3e7eed773d79b1427b09b
+2026-12-28 12:00:20,508 - lightrag - INFO -  == LLM cache == saving: default:extract:92046e419f03798b2fb6da1a81196e21
+2026-12-28 12:00:20,510 - lightrag - INFO - Chunk 4 of 16 extracted 11 Ent + 8 Rel chunk-a091b99b649e8ef9f4074aef757f6738
+2026-12-28 12:00:43,645 - lightrag - INFO -  == LLM cache == saving: default:extract:6605c47ea337e119af93f466f4e08993
+2026-12-28 12:01:38,577 - lightrag - INFO -  == LLM cache == saving: default:extract:e9fa4f567ed22e8f73206b4036748396
+2026-12-28 12:02:13,708 - lightrag - INFO -  == LLM cache == saving: default:extract:197cdcaeb6177957abcc2cc96f80dfbe
+2026-12-28 12:02:35,000 - lightrag - INFO -  == LLM cache == saving: default:extract:4690ec3441308cc15cfab262ad40b79d
+2026-12-28 12:03:13,723 - lightrag - INFO -  == LLM cache == saving: default:extract:df8c0c547ac1473cc7df331f5b2a5a94
+2026-12-28 12:03:13,729 - lightrag - INFO - Chunk 5 of 16 extracted 23 Ent + 8 Rel chunk-91a86607c920a042e46e541bd3ae5770
+2026-12-28 12:03:43,138 - lightrag - INFO -  == LLM cache == saving: default:extract:2850271c5d3f6e9fd16837391d3f42ef
+2026-12-28 12:03:43,141 - lightrag - INFO - Chunk 6 of 16 extracted 36 Ent + 17 Rel chunk-a8a34fc8ab30ece7bdc42208fca16fc3
+2026-12-28 12:04:15,094 - lightrag - INFO -  == LLM cache == saving: default:extract:117f3087008361af8f215685d1441262
+2026-12-28 12:04:15,098 - lightrag - INFO - Chunk 7 of 16 extracted 22 Ent + 10 Rel chunk-9a3970767b1fb6fa27257c3fac208c28
+2026-12-28 12:04:35,467 - lightrag - INFO -  == LLM cache == saving: default:extract:453a77b0c1476a1fed85ccd70c76ebb4
+2026-12-28 12:04:35,470 - lightrag - INFO - Chunk 8 of 16 extracted 11 Ent + 6 Rel chunk-ea1db67f13e92b97314fe9a130e83415
+2026-12-28 12:05:39,289 - lightrag - INFO -  == LLM cache == saving: default:extract:5db01a62232c5f9d78ce202664ec006e
+2026-12-28 12:06:29,245 - lightrag - INFO -  == LLM cache == saving: default:extract:0e3e1c8f014e741808da6f2eb56ee758
+2026-12-28 12:07:15,125 - lightrag - ERROR - LLM func: Error in decorated function for task 1355643477760_513267.234: 
+2026-12-28 12:07:15,127 - lightrag - ERROR - Failed to extract entities and relationships: C[9/16]: chunk-f32151303d3331eab550a843bbfbcfd2: 
+2026-12-28 12:07:15,200 - lightrag - ERROR - Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3107, in _process_with_semaphore
+    result = await _process_single_content(chunk)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 2962, in _process_single_content
+    final_result, timestamp = await use_llm_func_with_cache(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 2131, in use_llm_func_with_cache
+    res: str = await use_llm_func(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 1064, in wait_func
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 768, in worker
+    result = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 165, in ollama_model_complete
+    return await _ollama_model_if_cache(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 139, in _ollama_model_if_cache
+    raise e
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 102, in _ollama_model_if_cache
+    response = await ollama_client.chat(model=model, messages=messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 1051, in chat
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 823, in _request
+    return cls(**(await self._request_raw(*args, **kwargs)).json())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 763, in _request_raw
+    r = await self._client.request(*args, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3115, in _process_with_semaphore
+    raise prefixed_exception from e
+httpx.ReadTimeout: chunk-f32151303d3331eab550a843bbfbcfd2: 
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2048, in process_document
+    chunk_results = await entity_relation_task
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2337, in _process_extract_entities
+    raise e
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2322, in _process_extract_entities
+    chunk_results = await extract_entities(
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3157, in extract_entities
+    raise prefixed_exception from first_exception
+httpx.ReadTimeout: C[9/16]: chunk-f32151303d3331eab550a843bbfbcfd2: 
+
+2026-12-28 12:07:15,201 - lightrag - ERROR - Failed to extract document 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 12:07:15,219 - lightrag - INFO - Enqueued document processing pipeline stopped
+2026-12-28 12:07:35,515 - lightrag - ERROR - LLM func: Error in decorated function for task 1355643481216_513287.609: 
+2026-12-28 12:18:40,362 - uvicorn.access - INFO - 127.0.0.1:5045 - "DELETE /documents/delete_document HTTP/1.1" 200
+2026-12-28 12:18:40,364 - lightrag - INFO - Deleting document 1/1: doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 12:18:40,365 - lightrag - INFO - Starting deletion process for document doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 12:18:40,365 - lightrag - INFO - Deleting doc-f3581621a543c36d19b93fc4101ee58e 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx(previous status: FAILED)
+2026-12-28 12:18:40,367 - lightrag - INFO - Collected 16 LLM cache entries for document doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 12:18:40,367 - lightrag - INFO - Found 0 affected entities
+2026-12-28 12:18:40,368 - lightrag - INFO - Found 0 affected relations
+2026-12-28 12:18:40,369 - lightrag - INFO - Successfully deleted 16 chunks from storage
+2026-12-28 12:18:40,377 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 12:18:40,380 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 12:18:40,382 - lightrag - INFO - Successfully deleted 16 LLM cache entries for document doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 12:18:40,389 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 12:18:40,391 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 12:18:40,391 - lightrag - INFO - Document deleted 1/1: doc-f3581621a543c36d19b93fc4101ee58e[中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx]
+2026-12-28 12:18:40,395 - lightrag - INFO - Successfully deleted enqueued file: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 12:19:01,640 - uvicorn.error - INFO - Shutting down
+2026-12-28 12:19:01,750 - uvicorn.error - INFO - Waiting for application shutdown.
+2026-12-28 12:19:01,751 - lightrag - INFO - Successfully finalized 12 storages
+2026-12-28 12:19:01,752 - uvicorn.error - INFO - Application shutdown complete.
+2026-12-28 12:19:01,752 - uvicorn.error - INFO - Finished server process [3060]
+2026-12-28 12:19:06,803 - lightrag - INFO - Ollama LLM Options: {'num_ctx': 16384}
+2026-12-28 12:19:06,803 - lightrag - INFO - Ollama Embedding Options: {}
+2026-12-28 12:19:06,891 - lightrag - INFO - Embedding config: binding=ollama model=bge-m3 embedding_dim=1024 max_token_size=8192
+2026-12-28 12:19:06,892 - lightrag - INFO - Send embedding dimension: False by env var (dimensions=1024, has_param=True, binding=ollama)
+2026-12-28 12:19:06,892 - lightrag - INFO - Embedding max_token_size: 8192 (from ollama provider default)
+2026-12-28 12:19:06,892 - lightrag - INFO - Reranking is disabled
+2026-12-28 12:19:07,334 - lightrag - INFO - [] Loaded graph from D:\rag_anything\rag_storage\graph_chunk_entity_relation.graphml with 6 nodes, 5 edges
+2026-12-28 12:19:07,449 - lightrag - INFO - WebUI assets mounted at /webui
+2026-12-28 12:19:07,466 - uvicorn.error - INFO - Started server process [9820]
+2026-12-28 12:19:07,467 - uvicorn.error - INFO - Waiting for application startup.
+2026-12-28 12:19:07,468 - lightrag - INFO - [] Process 9820 KV load full_docs with 1 records
+2026-12-28 12:19:07,469 - lightrag - INFO - [] Process 9820 KV load text_chunks with 3 records
+2026-12-28 12:19:07,469 - lightrag - INFO - [] Process 9820 KV load full_entities with 1 records
+2026-12-28 12:19:07,470 - lightrag - INFO - [] Process 9820 KV load full_relations with 1 records
+2026-12-28 12:19:07,470 - lightrag - INFO - [] Process 9820 KV load entity_chunks with 4 records
+2026-12-28 12:19:07,470 - lightrag - INFO - [] Process 9820 KV load relation_chunks with 3 records
+2026-12-28 12:19:07,472 - lightrag - INFO - [] Process 9820 KV load llm_response_cache with 29 records
+2026-12-28 12:19:07,473 - lightrag - INFO - [] Process 9820 doc status load doc_status with 1 records
+2026-12-28 12:19:07,474 - uvicorn.error - INFO - Application startup complete.
+2026-12-28 12:19:07,475 - uvicorn.error - INFO - Uvicorn running on http://127.0.0.1:9621 (Press CTRL+C to quit)
+2026-12-28 12:19:12,670 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 12:19:12,671 - uvicorn.access - INFO - 127.0.0.1:6979 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 12:19:12,686 - uvicorn.access - INFO - 127.0.0.1:13968 - "GET /docs HTTP/1.1" 200
+2026-12-28 12:19:12,982 - uvicorn.access - INFO - 127.0.0.1:13968 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 12:19:13,749 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 12:19:13,749 - uvicorn.access - INFO - 127.0.0.1:6979 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 12:19:13,767 - uvicorn.access - INFO - 127.0.0.1:13968 - "GET /docs HTTP/1.1" 200
+2026-12-28 12:19:13,827 - uvicorn.access - INFO - 127.0.0.1:13968 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 12:19:48,981 - uvicorn.access - INFO - 127.0.0.1:5741 - "POST /documents/upload HTTP/1.1" 200
+2026-12-28 12:19:49,186 - lightrag - INFO - Successfully extracted and enqueued file: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 12:19:49,189 - lightrag - INFO - Processing 1 document(s)
+2026-12-28 12:19:49,189 - lightrag - INFO - Extracting stage 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 12:19:49,189 - lightrag - INFO - Processing d-id: doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 12:19:49,213 - lightrag - INFO - Embedding func: 8 new workers initialized (Timeouts: Func: 30s, Worker: 60s, Health Check: 75s)
+2026-12-28 12:19:53,255 - lightrag - INFO - LLM func: 2 new workers initialized (Timeouts: Func: 600s, Worker: 1200s, Health Check: 1215s)
+2026-12-28 12:20:28,580 - lightrag - INFO -  == LLM cache == saving: default:extract:86b0855b636d83c5fd521261b64dd671
+2026-12-28 12:21:00,476 - lightrag - INFO -  == LLM cache == saving: default:extract:010617e44c4f1d5c511495216711859d
+2026-12-28 12:21:36,150 - lightrag - INFO -  == LLM cache == saving: default:extract:6c3cee226e77016aac6133ca43cc7d4d
+2026-12-28 12:21:36,153 - lightrag - INFO - Chunk 1 of 16 extracted 20 Ent + 19 Rel chunk-ab8ff8004bc3e7eed773d79b1427b09b
+2026-12-28 12:21:59,799 - lightrag - INFO -  == LLM cache == saving: default:extract:5461fafb3197a15181990d0a3587fd39
+2026-12-28 12:21:59,801 - lightrag - INFO - Chunk 2 of 16 extracted 14 Ent + 8 Rel chunk-a12f959c5adaec00a45b55772516ee6a
+2026-12-28 12:22:23,208 - lightrag - INFO -  == LLM cache == saving: default:extract:daf6975fc1b9489185330cec45b7b294
+2026-12-28 12:22:52,154 - lightrag - INFO -  == LLM cache == saving: default:extract:fe8d1897a2939d0e06045ee7e97c0c5d
+2026-12-28 12:23:16,430 - lightrag - INFO -  == LLM cache == saving: default:extract:97d3de0eff353e8a6f17264214763d3d
+2026-12-28 12:23:16,432 - lightrag - INFO - Chunk 3 of 16 extracted 16 Ent + 13 Rel chunk-a091b99b649e8ef9f4074aef757f6738
+2026-12-28 12:23:28,288 - lightrag - INFO -  == LLM cache == saving: default:extract:e6a47d754398e5f82f4c23084a71c558
+2026-12-28 12:23:28,289 - lightrag - INFO - Chunk 4 of 16 extracted 13 Ent + 10 Rel chunk-20d196ef5b357f082a3822d3d411aef1
+2026-12-28 12:23:58,099 - lightrag - INFO -  == LLM cache == saving: default:extract:6605c47ea337e119af93f466f4e08993
+2026-12-28 12:24:28,763 - lightrag - INFO -  == LLM cache == saving: default:extract:e9fa4f567ed22e8f73206b4036748396
+2026-12-28 12:24:50,031 - lightrag - INFO -  == LLM cache == saving: default:extract:51238306322e981c5156e508020101d4
+2026-12-28 12:24:50,034 - lightrag - INFO - Chunk 5 of 16 extracted 22 Ent + 9 Rel chunk-91a86607c920a042e46e541bd3ae5770
+2026-12-28 12:25:23,996 - lightrag - INFO -  == LLM cache == saving: default:extract:36f1fde909a13863f6992ac2051eda53
+2026-12-28 12:25:24,000 - lightrag - INFO - Chunk 6 of 16 extracted 29 Ent + 15 Rel chunk-a8a34fc8ab30ece7bdc42208fca16fc3
+2026-12-28 12:29:49,606 - lightrag - INFO -  == LLM cache == saving: default:extract:197cdcaeb6177957abcc2cc96f80dfbe
+2026-12-28 12:30:11,549 - lightrag - INFO -  == LLM cache == saving: default:extract:4690ec3441308cc15cfab262ad40b79d
+2026-12-28 12:30:53,436 - lightrag - INFO -  == LLM cache == saving: default:extract:ca302dca518d22301504858943909d05
+2026-12-28 12:30:53,439 - lightrag - INFO - Chunk 7 of 16 extracted 44 Ent + 85 Rel chunk-9a3970767b1fb6fa27257c3fac208c28
+2026-12-28 12:31:17,691 - lightrag - INFO -  == LLM cache == saving: default:extract:2d49e0142d2a3a579978e03fe77ef830
+2026-12-28 12:31:17,694 - lightrag - INFO - Chunk 8 of 16 extracted 15 Ent + 9 Rel chunk-ea1db67f13e92b97314fe9a130e83415
+2026-12-28 12:31:34,854 - lightrag - INFO -  == LLM cache == saving: default:extract:e976974f0d77ca2f39106d19f5f2524c
+2026-12-28 12:31:34,855 - lightrag - INFO - Chunk 9 of 16 extracted 32 Ent + 31 Rel chunk-517edbcf2528f6b14ff5f1f2ed59e5f3
+2026-12-28 12:32:00,381 - lightrag - INFO -  == LLM cache == saving: default:extract:246fb22127cccbe5e4c0a6954cc5e8ef
+2026-12-28 12:32:00,386 - lightrag - INFO - Chunk 10 of 16 extracted 32 Ent + 16 Rel chunk-191a17a6c1ec581976b629e5fd25e8a7
+2026-12-28 12:32:41,785 - lightrag - INFO -  == LLM cache == saving: default:extract:45f1ba321ccfbee0217ec5658cdf7da4
+2026-12-28 12:42:00,423 - lightrag - ERROR - LLM func: Error in decorated function for task 2232363131584_514932.515: 
+2026-12-28 12:42:00,425 - lightrag - ERROR - Failed to extract entities and relationships: C[11/16]: chunk-2e7fcb93c3a01644e596eca846ccda54: 
+2026-12-28 12:42:00,574 - lightrag - ERROR - Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
+    raise exc
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_backends\anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\rag_anything\.conda\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3107, in _process_with_semaphore
+    result = await _process_single_content(chunk)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 2962, in _process_single_content
+    final_result, timestamp = await use_llm_func_with_cache(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 2131, in use_llm_func_with_cache
+    res: str = await use_llm_func(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 1064, in wait_func
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\utils.py", line 768, in worker
+    result = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 165, in ollama_model_complete
+    return await _ollama_model_if_cache(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "D:\rag_anything\.conda\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 139, in _ollama_model_if_cache
+    raise e
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\llm\ollama.py", line 102, in _ollama_model_if_cache
+    response = await ollama_client.chat(model=model, messages=messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 1051, in chat
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 823, in _request
+    return cls(**(await self._request_raw(*args, **kwargs)).json())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\ollama\_client.py", line 763, in _request_raw
+    r = await self._client.request(*args, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\rag_anything\.conda\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3115, in _process_with_semaphore
+    raise prefixed_exception from e
+httpx.ReadTimeout: chunk-2e7fcb93c3a01644e596eca846ccda54: 
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2048, in process_document
+    chunk_results = await entity_relation_task
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2337, in _process_extract_entities
+    raise e
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\lightrag.py", line 2322, in _process_extract_entities
+    chunk_results = await extract_entities(
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rag_anything\.conda\Lib\site-packages\lightrag\operate.py", line 3157, in extract_entities
+    raise prefixed_exception from first_exception
+httpx.ReadTimeout: C[11/16]: chunk-2e7fcb93c3a01644e596eca846ccda54: 
+
+2026-12-28 12:42:00,575 - lightrag - ERROR - Failed to extract document 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 12:42:00,592 - lightrag - INFO - Enqueued document processing pipeline stopped
+2026-12-28 12:42:41,836 - lightrag - ERROR - LLM func: Error in decorated function for task 2232363125056_514973.921: 
+2026-12-28 13:10:03,579 - uvicorn.access - INFO - 127.0.0.1:5094 - "DELETE /documents/delete_document HTTP/1.1" 200
+2026-12-28 13:10:03,581 - lightrag - INFO - Deleting document 1/1: doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 13:10:03,581 - lightrag - INFO - Starting deletion process for document doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 13:10:03,582 - lightrag - INFO - Deleting doc-f3581621a543c36d19b93fc4101ee58e 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx(previous status: FAILED)
+2026-12-28 13:10:03,583 - lightrag - INFO - Collected 20 LLM cache entries for document doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 13:10:03,584 - lightrag - INFO - Found 0 affected entities
+2026-12-28 13:10:03,584 - lightrag - INFO - Found 0 affected relations
+2026-12-28 13:10:03,605 - lightrag - INFO - Successfully deleted 16 chunks from storage
+2026-12-28 13:10:03,610 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 13:10:03,665 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 13:10:03,679 - lightrag - INFO - [] Writing graph with 6 nodes, 5 edges
+2026-12-28 13:10:03,681 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 13:10:03,681 - lightrag - INFO - Document deleted 1/1: doc-f3581621a543c36d19b93fc4101ee58e[中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx]
+2026-12-28 13:14:58,882 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 13:14:58,883 - uvicorn.access - INFO - 127.0.0.1:14701 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 13:14:58,912 - uvicorn.access - INFO - 127.0.0.1:6356 - "GET /docs HTTP/1.1" 200
+2026-12-28 13:14:58,997 - uvicorn.access - INFO - 127.0.0.1:6356 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 13:17:55,454 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 13:17:55,455 - uvicorn.access - INFO - 127.0.0.1:11948 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 13:17:55,471 - uvicorn.access - INFO - 127.0.0.1:2343 - "GET /docs HTTP/1.1" 200
+2026-12-28 13:17:55,569 - uvicorn.access - INFO - 127.0.0.1:2343 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 13:30:19,159 - uvicorn.error - INFO - Shutting down
+2026-12-28 13:30:19,269 - uvicorn.error - INFO - Waiting for application shutdown.
+2026-12-28 13:30:19,270 - lightrag - INFO - Successfully finalized 12 storages
+2026-12-28 13:30:19,271 - uvicorn.error - INFO - Application shutdown complete.
+2026-12-28 13:30:19,271 - uvicorn.error - INFO - Finished server process [9820]
+2026-12-28 13:36:42,307 - lightrag - INFO - OpenAI LLM Options: {}
+2026-12-28 13:36:43,581 - lightrag - INFO - Embedding config: binding=openai model=text-embedding-v3 embedding_dim=1024 max_token_size=8192
+2026-12-28 13:36:43,582 - lightrag - INFO - Send embedding dimension: True by env var (dimensions=1024, has_param=True, binding=openai)
+2026-12-28 13:36:43,582 - lightrag - INFO - Embedding max_token_size: 8192 (from env variable)
+2026-12-28 13:36:43,582 - lightrag - INFO - Reranking is disabled
+2026-12-28 13:36:44,303 - lightrag - INFO - [] Loaded graph from D:\rag_anything\rag_storage\graph_chunk_entity_relation.graphml with 6 nodes, 5 edges
+2026-12-28 13:36:44,382 - lightrag - INFO - WebUI assets mounted at /webui
+2026-12-28 13:36:44,483 - uvicorn.error - INFO - Started server process [11828]
+2026-12-28 13:36:44,483 - uvicorn.error - INFO - Waiting for application startup.
+2026-12-28 13:36:44,497 - lightrag - INFO - [] Process 11828 KV load full_docs with 1 records
+2026-12-28 13:36:44,497 - lightrag - INFO - [] Process 11828 KV load text_chunks with 3 records
+2026-12-28 13:36:44,498 - lightrag - INFO - [] Process 11828 KV load full_entities with 1 records
+2026-12-28 13:36:44,498 - lightrag - INFO - [] Process 11828 KV load full_relations with 1 records
+2026-12-28 13:36:44,499 - lightrag - INFO - [] Process 11828 KV load entity_chunks with 4 records
+2026-12-28 13:36:44,499 - lightrag - INFO - [] Process 11828 KV load relation_chunks with 3 records
+2026-12-28 13:36:44,504 - lightrag - INFO - [] Process 11828 KV load llm_response_cache with 48 records
+2026-12-28 13:36:44,505 - lightrag - INFO - [] Process 11828 doc status load doc_status with 1 records
+2026-12-28 13:36:44,505 - uvicorn.error - INFO - Application startup complete.
+2026-12-28 13:36:44,507 - uvicorn.error - INFO - Uvicorn running on http://127.0.0.1:9621 (Press CTRL+C to quit)
+2026-12-28 13:36:48,746 - uvicorn.access - INFO - 127.0.0.1:7746 - "GET / HTTP/1.1" 307
+2026-12-28 13:36:48,749 - uvicorn.access - INFO - 127.0.0.1:4595 - "GET /webui HTTP/1.1" 307
+2026-12-28 13:36:49,348 - uvicorn.access - INFO - 127.0.0.1:2354 - "GET /auth-status HTTP/1.1" 200
+2026-12-28 13:36:49,636 - lightrag - INFO - [] Subgraph query successful | Node count: 6 | Edge count: 5
+2026-12-28 13:36:49,636 - uvicorn.access - INFO - 127.0.0.1:2545 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 13:36:49,666 - uvicorn.access - INFO - 127.0.0.1:2354 - "GET /docs HTTP/1.1" 200
+2026-12-28 13:36:49,947 - uvicorn.access - INFO - 127.0.0.1:2354 - "GET /openapi.json HTTP/1.1" 200
+2026-12-28 13:37:03,066 - uvicorn.access - INFO - 127.0.0.1:3744 - "POST /documents/upload HTTP/1.1" 200
+2026-12-28 13:37:03,359 - lightrag - INFO - Successfully extracted and enqueued file: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 13:37:03,363 - lightrag - INFO - Processing 1 document(s)
+2026-12-28 13:37:03,363 - lightrag - INFO - Extracting stage 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 13:37:03,363 - lightrag - INFO - Processing d-id: doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 13:37:03,381 - lightrag - INFO - Embedding func: 8 new workers initialized (Timeouts: Func: 30s, Worker: 60s, Health Check: 75s)
+2026-12-28 13:37:05,251 - lightrag - INFO - LLM func: 2 new workers initialized (Timeouts: Func: 600s, Worker: 1200s, Health Check: 1215s)
+2026-12-28 13:37:57,782 - lightrag - INFO -  == LLM cache == saving: default:extract:b2278a61899663ad0a986941d0b28b19
+2026-12-28 13:38:04,703 - lightrag - INFO -  == LLM cache == saving: default:extract:ab14f0e7df6237134807a3e32dac3edc
+2026-12-28 13:38:10,063 - lightrag - INFO -  == LLM cache == saving: default:extract:745f7bafba1a72401ce205b7796ec404
+2026-12-28 13:38:10,068 - lightrag - INFO - Chunk 1 of 19 extracted 30 Ent + 17 Rel chunk-3ff30c7eaed7c04b00d973cab4deadd8
+2026-12-28 13:38:25,095 - lightrag - INFO -  == LLM cache == saving: default:extract:467e45a493313702584417981bf3ec21
+2026-12-28 13:38:25,099 - lightrag - INFO - Chunk 2 of 19 extracted 31 Ent + 31 Rel chunk-ca134ad3598079a042ac1b8ade6259d2
+2026-12-28 13:38:50,883 - lightrag - INFO -  == LLM cache == saving: default:extract:c9886ec44c141c09c9208d5c2bd3c0ec
+2026-12-28 13:39:04,113 - lightrag - INFO -  == LLM cache == saving: default:extract:c56f68f7ecc03bbd89a54291704bc026
+2026-12-28 13:39:05,676 - lightrag - INFO -  == LLM cache == saving: default:extract:38cadc6db09d18928f7fd1d214c71f76
+2026-12-28 13:39:05,682 - lightrag - INFO - Chunk 3 of 19 extracted 26 Ent + 23 Rel chunk-247e7db912ad8938172af30b1308947d
+2026-12-28 13:39:14,258 - lightrag - INFO -  == LLM cache == saving: default:extract:1aa0f1076e45bc678c74467274a08bdd
+2026-12-28 13:39:14,262 - lightrag - INFO - Chunk 4 of 19 extracted 24 Ent + 20 Rel chunk-258fc87b0409fe3c44cd8ccd2c4b4c57
+2026-12-28 13:39:39,645 - lightrag - INFO -  == LLM cache == saving: default:extract:fbd8cc4fd1c89a337ef3a64ea3d39e7c
+2026-12-28 13:39:52,564 - lightrag - INFO -  == LLM cache == saving: default:extract:e931775989403f6223223c164fd9517a
+2026-12-28 13:39:52,569 - lightrag - INFO - Chunk 5 of 19 extracted 23 Ent + 19 Rel chunk-30deabed12ba68d60bcb23f56294c273
+2026-12-28 13:39:53,990 - lightrag - INFO -  == LLM cache == saving: default:extract:9e11216236af917b36720b09ef93f905
+2026-12-28 13:40:18,649 - lightrag - INFO -  == LLM cache == saving: default:extract:4c69c39742f9cd05c23a8ca5aef14bea
+2026-12-28 13:40:18,653 - lightrag - INFO - Chunk 6 of 19 extracted 30 Ent + 23 Rel chunk-d21d06cf244f70d11114b71606009dd8
+2026-12-28 13:40:39,967 - lightrag - INFO -  == LLM cache == saving: default:extract:6461dc8bdcdf2b34bee551fbb2cb3cfc
+2026-12-28 13:40:57,496 - lightrag - INFO -  == LLM cache == saving: default:extract:a928bfc1f90df57fa0cfee4c3806bbb7
+2026-12-28 13:40:57,498 - lightrag - INFO - Chunk 7 of 19 extracted 32 Ent + 26 Rel chunk-d1b5955cc8c7d00a2b1841d54a65d774
+2026-12-28 13:42:00,771 - lightrag - INFO -  == LLM cache == saving: default:extract:45e430a98839ff177ea493150408c98c
+2026-12-28 13:42:11,509 - lightrag - INFO -  == LLM cache == saving: default:extract:f2b59471b69e0f00dfa371a1ddf12462
+2026-12-28 13:42:25,030 - lightrag - INFO -  == LLM cache == saving: default:extract:4138d3471a375931a4961ac5a3148af6
+2026-12-28 13:42:25,038 - lightrag - INFO - Chunk 8 of 19 extracted 49 Ent + 47 Rel chunk-d610933c3dc8e3b3ab113ce8a26830ed
+2026-12-28 13:42:29,955 - lightrag - INFO -  == LLM cache == saving: default:extract:c1c8e71c8938a7cda07019048ae99c5b
+2026-12-28 13:42:29,963 - lightrag - INFO - Chunk 9 of 19 extracted 42 Ent + 39 Rel chunk-9146ff8b5ba0ba397fc360b2f5386522
+2026-12-28 13:43:07,853 - lightrag - INFO -  == LLM cache == saving: default:extract:14dee23bd5b29bb4963e1e557d5b55ba
+2026-12-28 13:43:20,649 - lightrag - INFO -  == LLM cache == saving: default:extract:c6830fa174a71211801e576a2971a27d
+2026-12-28 13:43:20,653 - lightrag - INFO - Chunk 10 of 19 extracted 30 Ent + 19 Rel chunk-e28081639b41aae5bf2be77019c7d170
+2026-12-28 13:43:34,406 - lightrag - INFO -  == LLM cache == saving: default:extract:4ab712d191d725e3a3df3d9578d7ed3d
+2026-12-28 13:43:40,199 - lightrag - INFO -  == LLM cache == saving: default:extract:33bcabf9a8725a92f55bac59211194aa
+2026-12-28 13:43:40,202 - lightrag - INFO - Chunk 11 of 19 extracted 33 Ent + 27 Rel chunk-53c5d96054905314f8bf0b5ba9c07a0b
+2026-12-28 13:44:07,148 - lightrag - INFO -  == LLM cache == saving: default:extract:92d6372bbd96e2f25c6cd10a4fb0c4e2
+2026-12-28 13:44:15,120 - lightrag - INFO -  == LLM cache == saving: default:extract:ea60f3debde33df8638dde0706007212
+2026-12-28 13:44:15,123 - lightrag - INFO - Chunk 12 of 19 extracted 23 Ent + 22 Rel chunk-93c7681723a3a68ab15b701822dc3673
+2026-12-28 13:44:52,601 - lightrag - INFO -  == LLM cache == saving: default:extract:b3d448c0af415d810f4f26a3d942e99e
+2026-12-28 13:45:03,102 - lightrag - INFO -  == LLM cache == saving: default:extract:fcd9bc2fed04ae0e3e1bf21a92b57054
+2026-12-28 13:45:03,104 - lightrag - INFO - Chunk 13 of 19 extracted 39 Ent + 27 Rel chunk-c020940798fbcaf017df9dfa36b59fa2
+2026-12-28 13:45:21,840 - lightrag - INFO -  == LLM cache == saving: default:extract:8109d7a5754943e43ed7afebcabe8ce8
+2026-12-28 13:45:41,040 - lightrag - INFO -  == LLM cache == saving: default:extract:6698665d30858f22f113526b49c2d7fc
+2026-12-28 13:45:41,047 - lightrag - INFO - Chunk 14 of 19 extracted 32 Ent + 31 Rel chunk-ddd006ce54d699bd16e28f00a39d5adf
+2026-12-28 13:46:09,151 - lightrag - INFO -  == LLM cache == saving: default:extract:f6f077e2ef884429801f10e14905e6ef
+2026-12-28 13:46:38,500 - lightrag - INFO -  == LLM cache == saving: default:extract:88afeb54f60aef89aec45239b79760a3
+2026-12-28 13:46:38,512 - lightrag - INFO - Chunk 15 of 19 extracted 29 Ent + 22 Rel chunk-4a2f7f2ea4277d72e1bbe241467d1b4d
+2026-12-28 13:46:57,895 - lightrag - INFO -  == LLM cache == saving: default:extract:4c5fab82635c139253c67ac73e19fab4
+2026-12-28 13:47:08,168 - lightrag - INFO -  == LLM cache == saving: default:extract:60b3cd40bda52f1fdf23ee0dbff6c114
+2026-12-28 13:47:19,790 - lightrag - INFO -  == LLM cache == saving: default:extract:819496e1622737913b63169adf1caa6d
+2026-12-28 13:47:19,793 - lightrag - INFO - Chunk 16 of 19 extracted 21 Ent + 14 Rel chunk-aa29a764895377cbe0f7893ae25b2762
+2026-12-28 13:47:45,568 - lightrag - INFO -  == LLM cache == saving: default:extract:106597b663a77ac4facc5196f9c6d053
+2026-12-28 13:47:45,574 - lightrag - INFO - Chunk 17 of 19 extracted 76 Ent + 63 Rel chunk-e4c15f639a27a964af523cc7ab2f0f27
+2026-12-28 13:47:45,857 - lightrag - INFO -  == LLM cache == saving: default:extract:c13258961f780cd71182ad6cfc1a2a99
+2026-12-28 13:47:53,745 - lightrag - INFO -  == LLM cache == saving: default:extract:97b23068913cf8438158aa7ddb4e4586
+2026-12-28 13:47:53,749 - lightrag - INFO - Chunk 18 of 19 extracted 15 Ent + 13 Rel chunk-0bf27bf0836edc1fc74600b0ad06762f
+2026-12-28 13:48:28,636 - lightrag - INFO -  == LLM cache == saving: default:extract:0250dcf067cfb892aed0c140ba14006a
+2026-12-28 13:48:40,450 - lightrag - INFO -  == LLM cache == saving: default:extract:4a64e9413a7ea1f18f4ba32150b0549f
+2026-12-28 13:48:40,452 - lightrag - INFO - Chunk 19 of 19 extracted 27 Ent + 22 Rel chunk-de3859460e1bd25addbaca6246416146
+2026-12-28 13:48:40,455 - lightrag - INFO - Merging stage 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 13:48:40,455 - lightrag - INFO - Phase 1: Processing 456 entities from doc-f3581621a543c36d19b93fc4101ee58e (async: 4)
+2026-12-28 13:48:50,318 - lightrag - INFO -  == LLM cache == saving: default:summary:e080b3416fab77a276d98da521e239b6
+2026-12-28 13:48:50,320 - lightrag - INFO - LLMmrg: `满族` | 0+11
+2026-12-28 13:49:04,678 - lightrag - INFO - Phase 2: Processing 476 relations from doc-f3581621a543c36d19b93fc4101ee58e (async: 4)
+2026-12-28 13:49:13,557 - lightrag - INFO - Chunks appended from relation: `钮祜禄氏`
+2026-12-28 13:49:20,305 - lightrag - INFO - Chunks appended from relation: `女真人`
+2026-12-28 13:49:47,053 - lightrag - INFO - Chunks appended from relation: `渔猎文化`
+2026-12-28 13:49:50,394 - lightrag - INFO - Phase 3: Updating final 474(456+18) entities and  476 relations from doc-f3581621a543c36d19b93fc4101ee58e
+2026-12-28 13:49:50,396 - lightrag - INFO - Completed merging: 456 entities, 18 extra entities, 476 relations
+2026-12-28 13:49:50,637 - lightrag - INFO - [] Writing graph with 480 nodes, 481 edges
+2026-12-28 13:49:50,691 - lightrag - INFO - In memory DB persist to disk
+2026-12-28 13:49:50,691 - lightrag - INFO - Completed processing file 1/1: 中国少数民族服饰文化与传统技艺-满族-第1章 满族历史溯源.docx
+2026-12-28 13:49:50,692 - lightrag - INFO - Enqueued document processing pipeline stopped
+2026-12-28 13:50:12,369 - uvicorn.access - INFO - 127.0.0.1:8204 - "GET /graph/label/popular?limit=300 HTTP/1.1" 200
+2026-12-28 13:50:12,374 - uvicorn.access - INFO - 127.0.0.1:8204 - "GET /graph/label/popular?limit=300 HTTP/1.1" 200
+2026-12-28 13:50:12,420 - lightrag - INFO - [] Subgraph query successful | Node count: 480 | Edge count: 481
+2026-12-28 13:50:12,453 - uvicorn.access - INFO - 127.0.0.1:8204 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-28 13:53:14,471 - uvicorn.error - INFO - Shutting down
+2026-12-28 13:53:14,582 - uvicorn.error - INFO - Waiting for application shutdown.
+2026-12-28 13:53:14,582 - lightrag - INFO - Successfully finalized 12 storages
+2026-12-28 13:53:14,583 - uvicorn.error - INFO - Application shutdown complete.
+2026-12-28 13:53:14,583 - uvicorn.error - INFO - Finished server process [11828]
