@@ -23,3 +23,8 @@ output/test_bb5844_6940adc2/test_bb5844/hybrid_auto/test_bb5844_model.json
 output/test_bb5844_6940adc2/test_bb5844/hybrid_auto/test_bb5844_origin.pdf
 output/test_bb5844_6940adc2/test_bb5844/hybrid_auto/test_bb5844.md
 资料/test.pdf
+资料/43.jpg
+资料/43.txt
+rag_storage/kv_store_llm_response_cache.json
+rag_storage/vdb_entities.json
+rag_storage/vdb_relationships.json

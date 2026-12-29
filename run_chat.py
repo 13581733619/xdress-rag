@@ -24,10 +24,13 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
+import hmac
+import secrets
 import uvicorn
-from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 from lightrag import QueryParam
 from lightrag.kg.shared_storage import initialize_pipeline_status
 from lightrag.prompt import PROMPTS
@@ -49,6 +52,41 @@ from image_rag import (
 WEB_HOST = config.WEB_HOST
 WEB_PORT = config.WEB_PORT
 SIMILARITY_THRESHOLD = config.IMAGE_SIMILARITY_THRESHOLD
+
+# ---------------------------------------------------------------------------
+# 访问门禁：公网开放时保护对话网页。ACCESS_TOKEN 为空则完全放行（仅本机使用）。
+# 校验方式：登录页提交口令 → 校验通过种下签名 Cookie → 中间件逐请求校验。
+# ---------------------------------------------------------------------------
+ACCESS_TOKEN = config.ACCESS_TOKEN
+AUTH_COOKIE = "xdress_auth"
+# 公开路径：静态资源、登录/登出、健康检查；其余一律要求已登录
+AUTH_PUBLIC_PATHS = {"/login", "/logout", "/api/status"}
+AUTH_PUBLIC_PREFIXES = ("/static/",)
+
+
+def _auth_enabled() -> bool:
+    return bool(ACCESS_TOKEN)
+
+
+def _auth_cookie_value() -> str:
+    """由口令派生的固定 Cookie 值：口令改了旧 Cookie 自动失效。"""
+    return hmac.new(ACCESS_TOKEN.encode("utf-8"), b"xdress-auth", hashlib.sha256).hexdigest()
+
+
+class AuthMiddleware(BaseHTTPMiddleware):
+    """轻量访问门禁：未登录访问受保护路径时，页面请求重定向到 /login，API 请求返回 401。"""
+
+    async def dispatch(self, request: Request, call_next):
+        if not _auth_enabled():
+            return await call_next(request)
+        path = request.url.path
+        if path in AUTH_PUBLIC_PATHS or any(path.startswith(p) for p in AUTH_PUBLIC_PREFIXES):
+            return await call_next(request)
+        if request.cookies.get(AUTH_COOKIE) == _auth_cookie_value():
+            return await call_next(request)
+        if path.startswith("/api/"):
+            return JSONResponse({"detail": "未登录或登录已失效，请重新登录"}, status_code=401)
+        return RedirectResponse("/login", status_code=302)
 
 # 纯寒暄/问候不检索图片，图片只按本次提问的实际内容返回
 CHITCHAT_RE = re.compile(
@@ -833,6 +871,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Knowledge Graph Chat", lifespan=lifespan)
+app.add_middleware(AuthMiddleware)
 app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
 
@@ -944,6 +983,74 @@ def keyword_fallback(query: str) -> list[tuple[Path, str]]:
 @app.get("/", response_class=HTMLResponse)
 async def index():
     return FileResponse(WEB_DIR / "index.html")
+
+
+_LOGIN_PAGE = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>XDRess 知识图谱 · 登录</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); }
+  .card { background: #fff; border-radius: 14px; padding: 40px 36px; width: 360px;
+          box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  h1 { font-size: 20px; color: #0f172a; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+  input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
+          font-size: 14px; outline: none; }
+  input:focus { border-color: #2563eb; }
+  button { width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 8px;
+           background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  .err { color: #dc2626; font-size: 13px; margin-top: 12px; display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>XDRess 知识图谱</h1>
+    <div class="sub">该服务已开放公网访问，请输入访问口令</div>
+    <form method="post" action="/login">
+      <input type="password" name="token" placeholder="访问口令" autofocus required />
+      <button type="submit">进入</button>
+    </form>
+    <div class="err" id="err">口令错误，请重试</div>
+  </div>
+  <script>
+    if (location.search.includes('error')) document.getElementById('err').style.display = 'block';
+  </script>
+</body>
+</html>"""
+
+
+@app.get("/login", response_class=HTMLResponse)
+async def login_page():
+    if not _auth_enabled():
+        return RedirectResponse("/", status_code=302)
+    return HTMLResponse(_LOGIN_PAGE)
+
+
+@app.post("/login")
+async def login(request: Request):
+    if not _auth_enabled():
+        return RedirectResponse("/", status_code=302)
+    form = await request.form()
+    token = str(form.get("token") or "")
+    if hmac.compare_digest(token, ACCESS_TOKEN):
+        resp = RedirectResponse("/", status_code=302)
+        resp.set_cookie(AUTH_COOKIE, _auth_cookie_value(), httponly=True, samesite="lax", max_age=86400)
+        return resp
+    return RedirectResponse("/login?error=1", status_code=302)
+
+
+@app.get("/logout")
+async def logout():
+    resp = RedirectResponse("/login", status_code=302)
+    resp.delete_cookie(AUTH_COOKIE)
+    return resp
 
 
 @app.get("/api/status")

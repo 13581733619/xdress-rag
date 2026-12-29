@@ -56,6 +56,11 @@ PORT = _env_int("PORT", 9621)
 WEB_HOST = _env("WEB_HOST", "127.0.0.1")
 WEB_PORT = _env_int("WEB_PORT", 9680)
 
+# ---------------------------------------------------------------- 访问口令
+# 公网开放时用于保护对话网页：非空则启用登录门禁（Cookie 校验），
+# 留空则不启用（仅本机访问时保持原样）。口令只保存在本机 .env，不下发前端。
+ACCESS_TOKEN = _env("ACCESS_TOKEN")
+
 # 知识库存储目录（与 lightrag-server 共用，实现图谱同步）
 WORKING_DIR = Path(_env("WORKING_DIR", str(BASE_DIR / "rag_storage")))
 
