@@ -65,7 +65,9 @@
     <div class="graph-toolbar">
       <div class="gt-left">
         <input id="graphSearch" class="gt-search" placeholder="搜索实体名称 / 类型 / 描述..." />
-        <select id="graphTypeFilter" title="按实体类型筛选"><option value="">全部类型</option></select>
+        <select id="graphTypeFilter" title="按实体类型筛选">
+          <option value="">全部类型</option>
+        </select>
         <label class="chk"><input type="checkbox" id="graphShowLabels" checked />显示标签</label>
         <label class="chk"><input type="checkbox" id="graphNeighborhood" />仅看邻域</label>
       </div>
@@ -105,7 +107,8 @@
       </div>
       <div class="cfg-note">
         提示：三组模型分别对应 .env 中的 <code>LLM_BINDING_*</code> / <code>LLM_MODEL</code>、
-        <code>VISION_BINDING_*</code> / <code>VISION_MODEL</code>、<code>EMBEDDING_BINDING_*</code> / <code>EMBEDDING_MODEL</code>。
+        <code>VISION_BINDING_*</code> / <code>VISION_MODEL</code>、<code>EMBEDDING_BINDING_*</code> /
+        <code>EMBEDDING_MODEL</code>。
         密钥仅保存在本机 .env 文件中。
         一般情况下，HOST和API_KEY是一样的，只是模型不同。<br />
         图谱存储对应 <code>LIGHTRAG_GRAPH_STORAGE</code> 与 <code>NEO4J_*</code>：默认本地文件（NetworkXStorage），
@@ -142,7 +145,8 @@
         <input type="file" id="imageFileInput" multiple accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff,.gif,.txt" />
       </div>
       <div class="up-info">图片与 txt 需同名配对，例如 <code>10.jpg</code> + <code>10.txt</code>；可一次多选，保存到
-        <code>input/images/</code>。仅用 txt 说明写入知识图谱，不解析图片内容。</div>
+        <code>input/images/</code>。仅用 txt 说明写入知识图谱，不解析图片内容。
+      </div>
       <div class="up-log" id="imageUpLog"></div>
       <div class="up-actions"><button class="primary" id="startImageUpload" disabled>开始入库</button></div>
     </div>
