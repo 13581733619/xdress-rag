@@ -86,6 +86,12 @@ EMBEDDING_TOKEN_LIMIT = _env_int("EMBEDDING_TOKEN_LIMIT", 8192)
 EMBEDDING_SEND_DIM = _env_bool("EMBEDDING_SEND_DIM", False)
 EMBEDDING_BATCH_NUM = _env_int("EMBEDDING_BATCH_NUM", 8)
 
+# ---------------------------------------------------------------- 文生图
+# 对话页「AI生图」使用：DashScope 原生异步文生图接口（compatible-mode 无 /images/generations）
+IMAGE_GEN_HOST = _env("IMAGE_GEN_HOST", "https://dashscope.aliyuncs.com")
+IMAGE_GEN_MODEL = _env("IMAGE_GEN_MODEL", "wanx2.1-t2i-turbo")
+IMAGE_GEN_SIZE = _env("IMAGE_GEN_SIZE", "1024*1024")
+
 # ---------------------------------------------------------------- 并发 / 分块
 MAX_ASYNC = _env_int("MAX_ASYNC", 4)
 MAX_PARALLEL_INSERT = _env_int("MAX_PARALLEL_INSERT", 2)

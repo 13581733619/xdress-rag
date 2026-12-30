@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>XDress 知识图谱</title>
-  <link rel="stylesheet" href="/static/style.css?v=7" />
+  <link rel="stylesheet" href="/static/style.css?v=9" />
 </head>
 
 <body>
@@ -23,10 +23,30 @@
     </div>
     <div class="status"><span><span class="dot"></span>已连接</span><span id="st">加载中...</span></div>
   </header>
-  <main id="chat">
-    <div class="hint">右上角「上传文档」可导入 PDF/DOCX/TXT 等生成图谱；「上传图片」可导入图片与同名 txt 说明。直接提问即可对话，命中相关图片会在回答下方自动预览。按 Enter
-      发送，Shift+Enter 换行。</div>
-  </main>
+  <div class="chat-layout">
+    <main id="chat">
+      <div class="hint">右上角「上传文档」可导入 PDF/DOCX/TXT 等生成图谱；「上传图片」可导入图片与同名 txt 说明。直接提问即可对话，命中相关图片会在回答下方自动预览。按 Enter
+        发送，Shift+Enter 换行。</div>
+    </main>
+    <div class="gen-resizer" id="genResizer" title="拖拽调整宽度，双击恢复默认"></div>
+    <aside class="gen-panel" id="genPanel">
+      <div class="gen-top">
+        <div class="gen-head">AI 创作</div>
+        <textarea id="genPrompt" placeholder="在此输入或让 AI 根据对话自动生成文生图提示词..."></textarea>
+        <div class="gen-btns">
+          <button id="genPromptBtn" title="根据当前对话自动生成文生图提示词">AI提示词</button>
+          <button id="genImageBtn" class="primary" title="根据提示词文生图">AI生图</button>
+        </div>
+        <div class="gen-msg" id="genMsg"></div>
+      </div>
+      <div class="gen-bottom">
+        <div class="gen-gallery-head">生成结果 <span id="genCount"></span></div>
+        <div class="gen-gallery" id="genGallery">
+          <div class="gen-empty">生成的图片会显示在这里，单击看大图、可下载。</div>
+        </div>
+      </div>
+    </aside>
+  </div>
   <footer>
     <div class="bar">
       <textarea id="q" placeholder="例如：知识图谱里有哪些内容？" rows="1"></textarea>
@@ -141,7 +161,7 @@
     </div>
   </div>
   <div id="lightbox"><img id="lbimg" alt="preview" /></div>
-  <script src="/static/app.js?v=6"></script>
+  <script src="/static/app.js?v=8"></script>
   <script src="/static/graph.js?v=7"></script>
   <script src="/static/config.js?v=2"></script>
 </body>

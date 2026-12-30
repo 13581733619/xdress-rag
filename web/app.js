@@ -3,6 +3,13 @@ const qEl = document.getElementById('q');
 const modeEl = document.getElementById('mode');
 const sendEl = document.getElementById('send');
 
+// 对话历史（供「AI提示词」生成文生图提示词使用）
+const chatHistory = [];
+function pushHistory(role, content) {
+  chatHistory.push({ role, content: String(content || '') });
+  if (chatHistory.length > 40) chatHistory.splice(0, chatHistory.length - 40);
+}
+
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -124,6 +131,7 @@ async function ask(text) {
   if (!query) return;
   qEl.value = '';
   addMessage('user', query);
+  pushHistory('user', query);
   const loading = addLoading();
   try {
     const resp = await fetch('/api/chat', {
@@ -136,6 +144,7 @@ async function ask(text) {
     loading.remove();
     const row = addMessage('assistant', data.answer || '（无回答）');
     addImages(row, data.images);
+    pushHistory('assistant', data.answer || '');
   } catch (e) {
     loading.remove();
     addMessage('assistant', '请求失败：' + e.message);
@@ -404,3 +413,171 @@ fetch('/api/status').then(r => r.json()).then(s => {
     box.appendChild(b);
   }
 }).catch(() => { });
+
+// ---------------------------------------------------------------------------
+// AI 创作面板：AI提示词（根据对话生成文生图提示词）+ AI生图（文生图并展示/下载）
+// ---------------------------------------------------------------------------
+const genPromptEl = document.getElementById('genPrompt');
+const genPromptBtn = document.getElementById('genPromptBtn');
+const genImageBtn = document.getElementById('genImageBtn');
+const genMsgEl = document.getElementById('genMsg');
+const genGallery = document.getElementById('genGallery');
+const genCountEl = document.getElementById('genCount');
+let genCount = 0;
+
+function setGenMsg(text, kind) {
+  genMsgEl.textContent = text || '';
+  genMsgEl.className = 'gen-msg' + (kind ? ' ' + kind : '');
+}
+
+function clearGenEmpty() {
+  const empty = genGallery.querySelector('.gen-empty');
+  if (empty) empty.remove();
+}
+
+function addGenCard(url, name) {
+  clearGenEmpty();
+  const card = document.createElement('div');
+  card.className = 'gen-card';
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = name;
+  img.title = '单击看大图';
+  img.onclick = () => {
+    document.getElementById('lbimg').src = url;
+    document.getElementById('lightbox').style.display = 'flex';
+  };
+  const bar = document.createElement('div');
+  bar.className = 'gen-card-bar';
+  const nm = document.createElement('div');
+  nm.className = 'gen-card-name';
+  nm.textContent = name;
+  nm.title = name;
+  const dl = document.createElement('button');
+  dl.textContent = '下载';
+  dl.onclick = () => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  bar.appendChild(nm);
+  bar.appendChild(dl);
+  card.appendChild(img);
+  card.appendChild(bar);
+  genGallery.prepend(card);
+  genCount += 1;
+  genCountEl.textContent = '（' + genCount + ' 张）';
+}
+
+function addGenLoading(text) {
+  clearGenEmpty();
+  const el = document.createElement('div');
+  el.className = 'gen-loading';
+  el.innerHTML = '<span class="spinner"></span><span>' + text + '</span>';
+  genGallery.prepend(el);
+  return el;
+}
+
+genPromptBtn.onclick = async () => {
+  genPromptBtn.disabled = true;
+  setGenMsg('正在根据对话生成提示词...', '');
+  try {
+    const resp = await fetch('/api/gen/prompt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chatHistory })
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || ('HTTP ' + resp.status));
+    genPromptEl.value = data.prompt || '';
+    setGenMsg('提示词已生成，可手动修改后点「AI生图」', 'ok');
+  } catch (e) {
+    setGenMsg('生成提示词失败：' + e.message, 'err');
+  } finally {
+    genPromptBtn.disabled = false;
+  }
+};
+
+genImageBtn.onclick = async () => {
+  const prompt = genPromptEl.value.trim();
+  if (!prompt) { setGenMsg('请先输入或生成提示词', 'err'); return; }
+  genImageBtn.disabled = true;
+  setGenMsg('正在生图（约 10-30 秒）...', '');
+  const loading = addGenLoading('正在生成图片...');
+  try {
+    const resp = await fetch('/api/gen/image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || ('HTTP ' + resp.status));
+    loading.remove();
+    addGenCard(data.url, data.id + '.png');
+    setGenMsg('生图完成，单击看大图、可下载', 'ok');
+  } catch (e) {
+    loading.remove();
+    setGenMsg('生图失败：' + e.message, 'err');
+  } finally {
+    genImageBtn.disabled = false;
+  }
+};
+
+// ---------------------------------------------------------------------------
+// 右侧 AI 创作面板宽度拖拽：拖分隔条调宽窄，宽度记忆到 localStorage，双击恢复默认
+// ---------------------------------------------------------------------------
+const genResizer = document.getElementById('genResizer');
+const genPanel = document.getElementById('genPanel');
+const GEN_WIDTH_KEY = 'xdressGenPanelWidth';
+const GEN_WIDTH_DEFAULT = 340;
+const GEN_WIDTH_MIN = 240;
+const GEN_WIDTH_MAX = Math.floor(window.innerWidth * 0.6);
+
+function applyGenWidth(w) {
+  genPanel.style.width = Math.round(w) + 'px';
+}
+
+function clampGenWidth(w) {
+  return Math.min(Math.max(w, GEN_WIDTH_MIN), GEN_WIDTH_MAX);
+}
+
+(function restoreGenWidth() {
+  const saved = parseInt(localStorage.getItem(GEN_WIDTH_KEY), 10);
+  if (saved >= GEN_WIDTH_MIN) applyGenWidth(clampGenWidth(saved));
+})();
+
+if (genResizer && genPanel) {
+  let dragging = false;
+  let startX = 0;
+  let startW = 0;
+
+  genResizer.addEventListener('mousedown', (e) => {
+    dragging = true;
+    startX = e.clientX;
+    startW = genPanel.getBoundingClientRect().width;
+    genResizer.classList.add('dragging');
+    document.body.classList.add('gen-resizing');
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    applyGenWidth(clampGenWidth(startW - (e.clientX - startX)));
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    genResizer.classList.remove('dragging');
+    document.body.classList.remove('gen-resizing');
+    localStorage.setItem(GEN_WIDTH_KEY, String(Math.round(genPanel.getBoundingClientRect().width)));
+  });
+
+  genResizer.addEventListener('dblclick', () => {
+    applyGenWidth(GEN_WIDTH_DEFAULT);
+    localStorage.removeItem(GEN_WIDTH_KEY);
+  });
+}

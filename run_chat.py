@@ -26,6 +26,8 @@ from pathlib import Path
 
 import hmac
 import secrets
+import threading
+import time
 import uvicorn
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -1632,6 +1634,158 @@ async def get_image(key: str):
 
     mime = image_mime_type(path.read_bytes()[:24]) or "image/png"
     return Response(content=path.read_bytes(), media_type=mime)
+
+
+# ---------------------------------------------------------------------------
+# AI 生图：根据提示词调用 DashScope 文生图（异步任务），下载落盘后供网页展示/下载
+# ---------------------------------------------------------------------------
+GENERATED_DIR = BASE_DIR / "output" / "generated"
+GENERATED_DIR.mkdir(parents=True, exist_ok=True)
+_gen_lock = threading.Lock()
+_gen_counter = 0
+
+
+def _gen_next_id() -> str:
+    global _gen_counter
+    with _gen_lock:
+        _gen_counter += 1
+        return f"gen-{int(time.time())}-{_gen_counter}"
+
+
+def _dashscope_submit(prompt: str) -> str:
+    """提交 DashScope 异步文生图任务，返回 task_id。"""
+    import requests
+
+    url = config.IMAGE_GEN_HOST.rstrip("/") + "/api/v1/services/aigc/text2image/image-synthesis"
+    headers = {
+        "Authorization": f"Bearer {config.LLM_API_KEY}",
+        "Content-Type": "application/json",
+        "X-DashScope-Async": "enable",
+    }
+    body = {
+        "model": config.IMAGE_GEN_MODEL,
+        "input": {"prompt": prompt},
+        "parameters": {"size": config.IMAGE_GEN_SIZE, "n": 1},
+    }
+    r = requests.post(url, headers=headers, json=body, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"提交生图任务失败 HTTP {r.status_code}: {r.text[:200]}")
+    return r.json()["output"]["task_id"]
+
+
+def _dashscope_poll(task_id: str, timeout: int = 180) -> str:
+    """轮询任务直到成功，返回图片 URL。"""
+    import requests
+
+    url = config.IMAGE_GEN_HOST.rstrip("/") + f"/api/v1/tasks/{task_id}"
+    headers = {"Authorization": f"Bearer {config.LLM_API_KEY}"}
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        r = requests.get(url, headers=headers, timeout=30)
+        out = r.json().get("output", {})
+        status = out.get("task_status")
+        if status == "SUCCEEDED":
+            results = out.get("results") or []
+            if not results or not results[0].get("url"):
+                raise RuntimeError("生图成功但未返回图片 URL")
+            return results[0]["url"]
+        if status == "FAILED":
+            raise RuntimeError(f"生图失败: {out.get('message') or r.text[:200]}")
+        time.sleep(3)
+    raise RuntimeError("生图超时（超过 180 秒）")
+
+
+def _download_image(url: str, dest: Path) -> None:
+    import requests
+
+    r = requests.get(url, timeout=120)
+    r.raise_for_status()
+    dest.write_bytes(r.content)
+
+
+class GenPromptRequest(BaseModel):
+    messages: list[dict] = []
+
+
+class GenImageRequest(BaseModel):
+    prompt: str
+
+
+@app.post("/api/gen/prompt")
+async def gen_prompt(req: GenPromptRequest):
+    """根据对话历史，用文本 LLM 生成一段文生图提示词。"""
+    if not config.LLM_API_KEY:
+        raise HTTPException(status_code=400, detail="未配置 LLM_API_KEY，无法生成提示词")
+    history = req.messages[-12:]
+    lines = []
+    for m in history:
+        role = "用户" if m.get("role") == "user" else "助手"
+        lines.append(f"{role}: {str(m.get('content', ''))[:500]}")
+    convo = "\n".join(lines) if lines else "（暂无对话）"
+    system = (
+        "你是一名文生图提示词专家。根据用户与知识图谱助手的对话内容，提炼出最适合用于文生图的画面描述。"
+        "只输出一段提示词本身（中文为主，可含英文关键词），不要解释、不要编号、不要引号。"
+        "提示词应包含主体、风格、构图、光线等要素，长度 40-120 字。"
+    )
+    user = f"对话内容：\n{convo}\n\n请输出文生图提示词："
+    try:
+        import requests
+
+        r = requests.post(
+            config.LLM_HOST.rstrip("/") + "/chat/completions",
+            headers={"Authorization": f"Bearer {config.LLM_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": config.LLM_MODEL,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                "temperature": 0.7,
+            },
+            timeout=120,
+        )
+        if r.status_code != 200:
+            raise RuntimeError(f"LLM 返回 HTTP {r.status_code}: {r.text[:200]}")
+        text = r.json()["choices"][0]["message"]["content"].strip()
+        # 去掉可能的引号包裹
+        text = text.strip('"').strip("'").strip()
+        return {"prompt": text}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"生成提示词失败: {type(e).__name__}: {e}")
+
+
+@app.post("/api/gen/image")
+async def gen_image(req: GenImageRequest):
+    """根据提示词文生图，下载落盘到 output/generated，返回可访问 URL。"""
+    prompt = (req.prompt or "").strip()
+    if not prompt:
+        raise HTTPException(status_code=400, detail="提示词不能为空")
+    if not config.LLM_API_KEY:
+        raise HTTPException(status_code=400, detail="未配置 LLM_API_KEY，无法生图")
+    try:
+        task_id = _dashscope_submit(prompt)
+        url = _dashscope_poll(task_id)
+        gid = _gen_next_id()
+        dest = GENERATED_DIR / f"{gid}.png"
+        _download_image(url, dest)
+        return {"status": "ok", "id": gid, "url": f"/api/gen/image/{gid}", "prompt": prompt}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"生图失败: {type(e).__name__}: {e}")
+
+
+@app.get("/api/gen/image/{gid}")
+async def get_generated_image(gid: str):
+    """返回已生成的图片二进制。"""
+    if not re.fullmatch(r"gen-\d+-\d+", gid):
+        raise HTTPException(status_code=400, detail="非法图片 ID")
+    path = GENERATED_DIR / f"{gid}.png"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="图片不存在")
+    return Response(content=path.read_bytes(), media_type="image/png")
 
 
 if __name__ == "__main__":

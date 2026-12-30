@@ -28,3 +28,12 @@ output/test_bb5844_6940adc2/test_bb5844/hybrid_auto/test_bb5844.md
 rag_storage/kv_store_llm_response_cache.json
 rag_storage/vdb_entities.json
 rag_storage/vdb_relationships.json
+.workbuddy/memory/2026-12-30.md
+output/generated/gen-1798592012-1.png
+output/generated/gen-1798592272-2.png
+rag_storage/kv_store_entity_chunks.json
+rag_storage/kv_store_relation_chunks.json
+.env.bak-20261230-085107
+ - 副本.env
+lightrag.log
+lightrag.log

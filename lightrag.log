@@ -599,3 +599,76 @@ httpx.ReadTimeout: C[11/16]: chunk-2e7fcb93c3a01644e596eca846ccda54:
 2026-12-28 13:53:14,582 - lightrag - INFO - Successfully finalized 12 storages
 2026-12-28 13:53:14,583 - uvicorn.error - INFO - Application shutdown complete.
 2026-12-28 13:53:14,583 - uvicorn.error - INFO - Finished server process [11828]
+2026-12-30 09:34:25,020 - lightrag - INFO - OpenAI LLM Options: {}
+2026-12-30 09:34:25,869 - lightrag - INFO - Embedding config: binding=openai model=text-embedding-v3 embedding_dim=1024 max_token_size=8192
+2026-12-30 09:34:25,869 - lightrag - INFO - Send embedding dimension: True by env var (dimensions=1024, has_param=True, binding=openai)
+2026-12-30 09:34:25,869 - lightrag - INFO - Embedding max_token_size: 8192 (from env variable)
+2026-12-30 09:34:25,870 - lightrag - INFO - Reranking is disabled
+2026-12-30 09:34:27,127 - lightrag - INFO - Using NEO4J_WORKSPACE environment variable: 'base' (overriding '/chunk_entity_relation')
+2026-12-30 09:34:27,372 - lightrag - INFO - WebUI assets mounted at /webui
+2026-12-30 09:34:27,495 - uvicorn.error - INFO - Started server process [22316]
+2026-12-30 09:34:27,495 - uvicorn.error - INFO - Waiting for application startup.
+2026-12-30 09:34:27,496 - lightrag - INFO - [] Process 22316 KV load full_docs with 0 records
+2026-12-30 09:34:27,497 - lightrag - INFO - [] Process 22316 KV load text_chunks with 0 records
+2026-12-30 09:34:27,497 - lightrag - INFO - [] Process 22316 KV load full_entities with 0 records
+2026-12-30 09:34:27,498 - lightrag - INFO - [] Process 22316 KV load full_relations with 0 records
+2026-12-30 09:34:27,498 - lightrag - INFO - [] Process 22316 KV load entity_chunks with 0 records
+2026-12-30 09:34:27,498 - lightrag - INFO - [] Process 22316 KV load relation_chunks with 0 records
+2026-12-30 09:34:27,512 - lightrag - INFO - [base] Connected to neo4j at bolt://127.0.0.1:7687
+2026-12-30 09:34:27,516 - lightrag - INFO - [base] Ensured B-Tree index on entity_id for base in neo4j
+2026-12-30 09:34:27,522 - lightrag - INFO - [base] Found existing index 'entity_id_fulltext_idx_base' with state: ONLINE
+2026-12-30 09:34:27,523 - lightrag - INFO - [base] Full-text index 'entity_id_fulltext_idx_base' already exists and is online. Skipping recreation.
+2026-12-30 09:34:27,524 - lightrag - INFO - [] Process 22316 KV load llm_response_cache with 10 records
+2026-12-30 09:34:27,524 - lightrag - INFO - [] Process 22316 doc status load doc_status with 0 records
+2026-12-30 09:34:27,783 - lightrag - INFO - Starting chunk_tracking data migration: 964 nodes
+2026-12-30 09:34:27,785 - lightrag - INFO - Processed entity batch 1/2: 500 records (total: 500/964)
+2026-12-30 09:34:27,786 - lightrag - INFO - Processed entity batch 2/2: 464 records (total: 964/964)
+2026-12-30 09:34:27,804 - lightrag - INFO - Entity chunk_tracking migration completed: 964 records persisted
+2026-12-30 09:34:28,039 - lightrag - INFO - Starting chunk_tracking data migration: 2744 edges
+2026-12-30 09:34:28,041 - lightrag - INFO - Processed relation batch 1/6: 391 records (total: 391/2744)
+2026-12-30 09:34:28,043 - lightrag - INFO - Processed relation batch 2/6: 411 records (total: 802/2744)
+2026-12-30 09:34:28,044 - lightrag - INFO - Processed relation batch 3/6: 348 records (total: 1150/2744)
+2026-12-30 09:34:28,045 - lightrag - INFO - Processed relation batch 4/6: 375 records (total: 1525/2744)
+2026-12-30 09:34:28,047 - lightrag - INFO - Processed relation batch 5/6: 321 records (total: 1846/2744)
+2026-12-30 09:34:28,048 - lightrag - INFO - Processed relation batch 6/6: 192 records (total: 2038/2744)
+2026-12-30 09:34:28,087 - lightrag - INFO - Relation chunk_tracking migration completed: 2038 records persisted
+2026-12-30 09:34:28,089 - uvicorn.error - INFO - Application startup complete.
+2026-12-30 09:34:28,089 - uvicorn.error - INFO - Uvicorn running on http://127.0.0.1:9621 (Press CTRL+C to quit)
+2026-12-30 09:34:31,530 - uvicorn.access - INFO - 127.0.0.1:11714 - "GET / HTTP/1.1" 307
+2026-12-30 09:34:31,539 - uvicorn.access - INFO - 127.0.0.1:11714 - "GET /webui HTTP/1.1" 307
+2026-12-30 09:34:31,853 - uvicorn.access - INFO - 127.0.0.1:5509 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-30 09:34:31,855 - uvicorn.access - INFO - 127.0.0.1:3792 - "GET /webui/assets/path-BmDdnQs8.js HTTP/1.1" 200
+2026-12-30 09:34:31,864 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /webui/assets/chunk-Dlc7tRH4.js HTTP/1.1" 200
+2026-12-30 09:34:31,877 - uvicorn.access - INFO - 127.0.0.1:3792 - "GET /webui/assets/index-Dbwgayzd.css HTTP/1.1" 200
+2026-12-30 09:34:31,892 - uvicorn.access - INFO - 127.0.0.1:3792 - "GET /webui/assets/katex-BX7meHaV.js HTTP/1.1" 200
+2026-12-30 09:34:31,908 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /webui/assets/array-DA6v84qs.js HTTP/1.1" 200
+2026-12-30 09:34:31,913 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /webui/assets/_createAssigner-CdflnHPZ.js HTTP/1.1" 200
+2026-12-30 09:34:31,918 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /webui/assets/rough.esm-ezLMvHwD.js HTTP/1.1" 200
+2026-12-30 09:34:32,443 - uvicorn.access - INFO - 127.0.0.1:3792 - "GET /auth-status HTTP/1.1" 200
+2026-12-30 09:34:32,892 - uvicorn.access - INFO - 127.0.0.1:5509 - "GET /docs HTTP/1.1" 200
+2026-12-30 09:34:32,903 - uvicorn.access - INFO - 127.0.0.1:5509 - "GET /static/swagger-ui/swagger-ui.css HTTP/1.1" 200
+2026-12-30 09:34:32,904 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /static/swagger-ui/swagger-ui-bundle.js HTTP/1.1" 200
+2026-12-30 09:34:33,312 - uvicorn.access - INFO - 127.0.0.1:11878 - "GET /openapi.json HTTP/1.1" 200
+2026-12-30 09:34:33,619 - lightrag - INFO - [base] Subgraph query successful | Node count: 964 | Edge count: 1372
+2026-12-30 09:34:33,708 - uvicorn.access - INFO - 127.0.0.1:3792 - "GET /graphs?label=*&max_depth=3&max_nodes=1000 HTTP/1.1" 200
+2026-12-30 09:35:17,156 - uvicorn.access - INFO - 127.0.0.1:4367 - "GET / HTTP/1.1" 307
+2026-12-30 09:35:17,301 - uvicorn.access - INFO - 127.0.0.1:4368 - "GET / HTTP/1.1" 307
+2026-12-30 09:35:20,419 - uvicorn.access - INFO - 127.0.0.1:14153 - "GET / HTTP/1.1" 307
+2026-12-30 09:35:20,420 - uvicorn.access - INFO - 127.0.0.1:14153 - "GET /webui HTTP/1.1" 307
+2026-12-30 09:35:20,540 - uvicorn.access - INFO - 127.0.0.1:14154 - "GET / HTTP/1.1" 307
+2026-12-30 09:35:24,551 - uvicorn.access - INFO - 127.0.0.1:14160 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-30 09:35:28,360 - uvicorn.access - INFO - 127.0.0.1:3659 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-30 09:35:48,719 - uvicorn.access - INFO - 127.0.0.1:8602 - "GET /webui/locales/zh-CN.json HTTP/1.1" 404
+2026-12-30 09:35:48,831 - uvicorn.access - INFO - 127.0.0.1:8604 - "GET /webui/locales/zh.json HTTP/1.1" 404
+2026-12-30 09:35:48,951 - uvicorn.access - INFO - 127.0.0.1:8605 - "GET /webui/assets/zh-CN.json HTTP/1.1" 404
+2026-12-30 09:36:27,546 - uvicorn.access - INFO - 127.0.0.1:10474 - "GET /api/translations HTTP/1.1" 404
+2026-12-30 09:36:27,654 - uvicorn.access - INFO - 127.0.0.1:10475 - "GET /translations HTTP/1.1" 404
+2026-12-30 09:36:27,783 - uvicorn.access - INFO - 127.0.0.1:10476 - "GET /webui/translations/zh-CN.json HTTP/1.1" 404
+2026-12-30 09:36:27,887 - uvicorn.access - INFO - 127.0.0.1:10478 - "GET /api/i18n/zh-CN HTTP/1.1" 404
+2026-12-30 09:37:03,520 - uvicorn.access - INFO - 127.0.0.1:13693 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-30 09:38:10,638 - uvicorn.access - INFO - 127.0.0.1:4918 - "GET /webui/assets/index-Cmfh6eB3.js HTTP/1.1" 200
+2026-12-30 09:40:19,804 - uvicorn.error - INFO - Shutting down
+2026-12-30 09:40:19,914 - uvicorn.error - INFO - Waiting for application shutdown.
+2026-12-30 09:40:19,917 - lightrag - INFO - Successfully finalized 12 storages
+2026-12-30 09:40:19,919 - uvicorn.error - INFO - Application shutdown complete.
+2026-12-30 09:40:19,920 - uvicorn.error - INFO - Finished server process [22316]
